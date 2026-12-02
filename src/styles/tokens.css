@@ -1,0 +1,32 @@
+/* Fontes oficiais (OFL) — hospedadas localmente */
+@font-face { font-family: 'Red Hat Display'; src: url('../assets/fonts/RedHatDisplay-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Red Hat Display'; src: url('../assets/fonts/RedHatDisplay-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Red Hat Display'; src: url('../assets/fonts/RedHatDisplay-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Red Hat Display'; src: url('../assets/fonts/RedHatDisplay-Black.ttf') format('truetype'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('../assets/fonts/Manrope-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('../assets/fonts/Manrope-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('../assets/fonts/Manrope-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Paleta oficial — Manual de Identidade Visual v1.0 */
+  --vermelho: #C30D1A;
+  --azul: #124D70;
+  --azul-escuro: #0B2A3D;
+  --pessego: #F6B694;
+  --creme: #FBEDE0;
+  --azul-medio: #2F6E93;
+
+  --f-title: 'Red Hat Display', Arial, sans-serif;
+  --f-text: 'Manrope', Arial, sans-serif;
+
+  --t-hero: clamp(2.75rem, 7.2vw, 7rem);
+  --t-h2: clamp(2rem, 4.6vw, 4.25rem);
+  --t-lead: clamp(1.5rem, 3.2vw, 2.75rem);
+  --t-body: clamp(1rem, 1.1vw, 1.125rem);
+  --t-label: 0.75rem;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(5rem, 12vw, 10rem);
+  --max: 1360px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

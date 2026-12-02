@@ -1,0 +1,87 @@
+/* ========== Modos de acessibilidade (classes aplicadas no <html> por a11y/config.js) ========== */
+
+/* Paletas alternativas — contraste AA verificado para os pares de texto usados no site.
+   Os arquivos do logotipo e da raposa não são alterados. */
+html[data-palette='protanopia'] { --vermelho: #9E4A00; --azul-medio: #1F5F99; --pessego: #F5C26B; }
+html[data-palette='deuteranopia'] { --vermelho: #9A4700; --azul-medio: #1F5F99; --pessego: #F5C26B; }
+html[data-palette='tritanopia'] { --vermelho: #B0103A; --azul: #3A3570; --azul-escuro: #1F1B3D; --azul-medio: #6B3A86; --pessego: #F2A6B0; }
+
+/* Alto contraste (prevalece sobre as paletas) */
+html.a11y-contrast { --creme: #FFFFFF; --azul-escuro: #000000; --azul: #002E4D; --azul-medio: #003A5C; --pessego: #FFD1B3; --vermelho: #A00010; }
+html.a11y-contrast .soon, html.a11y-contrast .hero__stamp, html.a11y-contrast .footer__legal { opacity: 1; }
+html.a11y-contrast :focus-visible { outline-width: 3px; }
+
+html.a11y-grayscale { filter: grayscale(1); }
+
+html.a11y-links main a, html.a11y-links footer a, html.a11y-links .header__nav a {
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+  outline: 1px dashed currentColor; outline-offset: 3px;
+}
+
+/* WCAG 1.4.12 */
+html.a11y-spacing body { word-spacing: 0.16em; }
+html.a11y-spacing :is(p, li, dd, dt, a, button, input, label, h1, h2, h3) { line-height: 1.6 !important; letter-spacing: 0.12em !important; }
+html.a11y-spacing p { margin-bottom: 0.5em; }
+
+/* Pausar animações (o mesmo efeito de prefers-reduced-motion) */
+html.a11y-motion { scroll-behavior: auto; }
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { transition: none !important; animation: none !important; }
+html.a11y-motion .reveal, html.a11y-motion .fox img { opacity: 1; transform: none; }
+
+/* ========== Botão e menu ========== */
+.a11y { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; transition: transform 0.4s var(--ease), opacity 0.4s var(--ease); }
+.a11y.is-tucked { transform: translateY(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }
+.a11y.is-tucked:focus-within { transform: none; opacity: 1; pointer-events: auto; }
+.a11y__btn {
+  width: 3.25rem; height: 3.25rem; display: grid; place-items: center;
+  background: var(--azul-escuro); color: var(--creme); border: 1px solid rgb(251 237 224 / 0.4);
+  transition: background 0.3s var(--ease);
+}
+.a11y__btn:hover, .a11y__btn[aria-expanded='true'] { background: var(--azul); }
+.a11y :focus-visible { outline: 3px solid var(--azul-medio); outline-offset: 3px; }
+
+.a11y__panel {
+  position: absolute; left: 0; bottom: calc(100% + 0.75rem);
+  width: min(22rem, calc(100vw - 2rem)); max-height: calc(100svh - 6rem); overflow-y: auto;
+  background: var(--creme); color: var(--azul-escuro); border: 1px solid rgb(11 42 61 / 0.3);
+  font-size: 0.95rem;
+}
+.a11y__head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; background: var(--azul-escuro); color: var(--creme); }
+.a11y__head h2 { font-size: 1.15rem; }
+.a11y__head button { width: 2.25rem; height: 2.25rem; }
+.a11y__head :focus-visible { outline-color: var(--pessego); }
+
+.a11y__row, .a11y__toggles button, .a11y__palettes { padding: 0.8rem 1.25rem; border-bottom: 1px solid rgb(11 42 61 / 0.15); }
+.a11y__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; }
+.a11y__size { display: flex; align-items: center; gap: 0.5rem; }
+.a11y__size button { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid rgb(11 42 61 / 0.4); font-weight: 700; }
+.a11y__size button:disabled { opacity: 0.4; cursor: default; }
+.a11y__size output { min-width: 3.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.a11y__toggles button { width: 100%; min-height: 2.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; font-weight: 600; }
+.a11y__toggles button:hover { background: rgb(11 42 61 / 0.05); }
+.a11y__switch { flex: none; width: 2.5rem; height: 1.25rem; border: 1px solid currentColor; position: relative; }
+.a11y__switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(1.25rem - 6px); height: calc(1.25rem - 6px); background: currentColor; transition: left 0.25s var(--ease); }
+[aria-pressed='true'] > .a11y__switch { background: var(--azul); border-color: var(--azul); }
+[aria-pressed='true'] > .a11y__switch::after { left: calc(100% - 1.25rem + 4px); background: var(--creme); }
+
+.a11y__palettes { border-inline: 0; border-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.a11y__palettes legend { float: left; width: 100%; margin-bottom: 0.25rem; font-weight: 600; grid-column: 1 / -1; }
+.a11y__palettes label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; }
+.a11y__palettes input { width: 1.1rem; height: 1.1rem; accent-color: var(--azul); }
+
+.a11y__reset { width: 100%; padding: 1rem 1.25rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-align: left; }
+.a11y__reset:hover { color: var(--azul); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* o botão flutuante não cobre o texto final do rodapé */
+.footer__legal { padding-bottom: 4rem; }
+
+/* ========== VLibras (widget oficial) ========== */
+html.vw-off :is(#vlibras-access-wrapper, #vlibras-app-root) { display: none !important; } /* só em PT-BR */
+@media (max-width: 860px) {
+  /* no celular, o botão lateral não cobre a Inova nem os controles do vídeo */
+  html.vw-tucked #vlibras-access-wrapper, html.inova-open #vlibras-access-wrapper { visibility: hidden !important; opacity: 0 !important; }
+}
+@media (max-width: 560px) { html.inova-open :is(#vlibras-access-wrapper, #vlibras-app-root) { display: none !important; } }
