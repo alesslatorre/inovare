@@ -49,7 +49,7 @@ export default {
   inova: {
     open: 'Converse com a Inova', role: 'Assistente virtual', dialog: 'Inova, assistente virtual da Inovare', close: 'Fechar conversa',
     placeholder: 'Escreva sua pergunta', input: 'Mensagem para a Inova', send: 'Enviar', typing: 'Inova está digitando',
-    sugestoes: ['Quais serviços a Inovare oferece?', 'Qual é a missão da Inovare?', 'Como funciona a consultoria?', 'Quais são os valores?'],
+    sugestoes: ['Quais serviços a Inovare oferece?', 'Qual é a missão da Inovare?', 'Como funciona a consultoria?', 'Quais são os nossos valores?'],
     boasVindas: 'Olá! Sou a Inova, assistente virtual da Inovare. Este é um atendimento automatizado, baseado nas informações institucionais da Inovare. Posso apresentar nossos serviços, propósito, valores e forma de atuação.',
     and: ' e ',
     services: (l) => `Atuamos em ${l}, com soluções pontuais ou integradas.`,
