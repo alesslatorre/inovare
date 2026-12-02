@@ -43,7 +43,7 @@ export default {
     servicesTitle: 'Targeted or integrated solutions.',
     approachTitle: 'Tailored, collaborative and results-driven.',
     videoSoon: 'Institutional video coming soon',
-    footerTitle: 'Let\'s transform together', contactSoon: 'Contact information coming soon', email: 'Email',
+    footerTitle: 'Let\'s transform together.', contactSoon: 'Contact information coming soon', email: 'Email',
     legal: 'Inovare · An academic project developed as part of the Business Consulting Workshop at Fatec Sebrae · 2026',
   },
   inova: {
