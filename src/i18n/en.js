@@ -38,7 +38,7 @@ export default {
     kicker: 'Multidisciplinary business consulting', heroTitle: 'Unlocking organizational potential', scroll: 'Discover Inovare ↓',
     stamp: 'Academic Project · Business Consulting Workshop · Fatec Sebrae',
     fox: 'Inovare symbol', foxInteg: 'Pieces of the Inovare symbol coming together',
-    labels: ['About', 'What sets us apart', 'Services', 'Approach', 'Values', 'Transformation in motion', 'Contact'],
+    labels: ['About', 'What sets us apart', 'Services', 'Approach', 'Our values', 'Transformation in motion', 'Contact'],
     diffTitle: 'Connecting expertise. Transforming businesses.',
     servicesTitle: 'Targeted or integrated solutions.',
     approachTitle: 'Tailored, collaborative and results-driven.',
