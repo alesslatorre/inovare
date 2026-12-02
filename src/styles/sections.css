@@ -133,28 +133,11 @@
 .video__soon { height: 100%; display: grid; place-content: center; justify-items: center; gap: 1.5rem; text-align: center; }
 .video__soon img { width: clamp(48px, 7vw, 88px); opacity: 0.9; }
 
-/* ---------- Equipe ---------- */
-.team__title { margin-bottom: 1.25rem; }
-.team__intro { max-width: 62ch; color: var(--azul); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 3rem clamp(1rem, 2vw, 1.5rem); }
-.member { display: flex; flex-direction: column; gap: 0.5rem; }
-/* fotografia 3:4 (real ou espaço reservado) */
-.member img, .member__photo { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; margin-bottom: 0.75rem; }
-.member__photo { display: grid; place-items: center; background: rgb(11 42 61 / 0.07); color: var(--azul); }
-.member__photo svg { width: 36px; height: 36px; }
-.member h3 { font-size: 1.5rem; }
-.member__area { color: var(--vermelho); }
-.member__course { color: var(--azul); }
-.member__bio { margin-top: 0.75rem; padding-top: 1rem; border-top: 1px solid rgb(11 42 61 / 0.2); font-size: 0.9rem; }
-.member__skills { color: var(--azul); margin-top: 0.4rem; }
-.member__links { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
-.member__links a { transition: color 0.3s var(--ease); }
-.member__links a:hover { color: var(--azul-medio); }
-.member__icon--off { opacity: 0.45; }
 .section .soon { border-top: 1px solid currentColor; padding-top: 1.25rem; }
 
 /* ---------- Rodapé ---------- */
 .footer { padding-block: var(--section) 2rem; }
+#video + .footer { padding-top: 0; } /* vídeo e rodapé são escuros: um único espaçamento entre eles */
 .footer__grid { display: grid; grid-template-columns: 1fr auto; gap: var(--gutter); align-items: end; }
 .footer .label { margin-bottom: 2rem; }
 .footer__title { font: 900 var(--t-h2)/1.02 var(--f-title); letter-spacing: -0.02em; max-width: 12ch; margin-bottom: 2.5rem; }

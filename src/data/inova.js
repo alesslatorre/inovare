@@ -18,7 +18,6 @@ function base(c) {
     [/diferen|integra|multidisc/, c.integracao.texto],
     [/sustent|sostenib|ambient|environment/, c.atuacao[3][1]],
     [/segment|sector|empresa|compan|client/, c.atuacao[1][1]],
-    [/equipe|equipo|team|integrante|member|miembro/, c.inova.team],
     [/fatec|academ|oficina|taller|workshop|proje|proyect/, c.about.natureza],
     [/contat|contact|e-?mail|correo|falar|linkedin|instagram/, temContato ? c.inova.contactHere : c.inova.contactSoon],
     [/mote|slogan|lema|motto/, c.inova.motto(mote)],
