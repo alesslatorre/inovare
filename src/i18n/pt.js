@@ -38,7 +38,7 @@ export default {
     kicker: 'Consultoria empresarial multidisciplinar', heroTitle: 'Despertar o potencial das organizações', scroll: 'Conheça a Inovare ↓',
     stamp: 'Projeto acadêmico · Oficina de Consultoria Empresarial · Fatec Sebrae',
     fox: 'Símbolo da Inovare', foxInteg: 'Peças do símbolo da Inovare se integrando',
-    labels: ['Quem somos', 'Diferencial', 'Serviços', 'Como atuamos', 'Valores', 'Transformação em movimento', 'Contato'],
+    labels: ['Quem somos', 'Diferencial', 'Serviços', 'Como atuamos', 'Nossos valores', 'Transformação em movimento', 'Contato'],
     diffTitle: 'Áreas que conversam. Soluções que transformam.',
     servicesTitle: 'Soluções pontuais ou integradas.',
     approachTitle: 'Personalizada, colaborativa e orientada a resultados.',
