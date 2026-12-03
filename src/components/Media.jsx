@@ -1,19 +1,30 @@
 import Reveal, { Label } from './Reveal'
 import Inova from './Inova'
-import { mote, video, contato } from '../data/content'
+import { moteOf, video, contato } from '../data/content'
+import { useEffect, useRef } from 'react'
 import { useLang } from '../i18n'
+import { transcricao } from '../data/transcricao'
 
 export function Video() {
-  const { c } = useLang()
+  const { c, lang } = useLang()
+  const t = transcricao[lang] || transcricao.pt
+  const player = useRef(null)
+  // legendas ativas acompanham o idioma do site (sem ligá-las se estiverem desativadas)
+  useEffect(() => {
+    const tracks = [...(player.current?.textTracks || [])]
+    if (tracks.some((k) => k.mode === 'showing')) tracks.forEach((k) => (k.mode = k.language === lang ? 'showing' : 'disabled'))
+  }, [lang])
   return (
     <section id="video" className="section dark">
       <div className="wrap">
         <Label n="06">{c.ui.labels[5]}</Label>
         <Reveal className="video">
           {video.src ? (
-            <video controls preload="metadata" playsInline poster={video.poster || undefined}>
+            <video ref={player} controls preload="none" playsInline aria-label={c.ui.labels[5]} poster={video.poster || undefined}>
               <source src={video.src} type="video/mp4" />
-              {video.legendas && <track kind="captions" src={video.legendas} srcLang="pt-BR" label="Português" default />}
+              {Object.entries(transcricao).map(([l, x]) => (
+                <track key={l} kind="captions" src={x.legendas} srcLang={l} label={x.idioma} default={l === lang} />
+              ))}
             </video>
           ) : (
             <div className="video__soon">
@@ -22,6 +33,14 @@ export function Video() {
             </div>
           )}
         </Reveal>
+        {video.src && (
+          <details className="transcript">
+            <summary className="label">{t.botao}</summary>
+            <div className="transcript__text">
+              {t.paragrafos.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+          </details>
+        )}
       </div>
     </section>
   )
@@ -55,7 +74,10 @@ export function Footer() {
           )}
           <Inova />
         </div>
-        <img className="footer__logo" src="/brand/inovare_logo-com-mote_fundo-escuro_transparente.svg" alt={`Inovare — ${mote}`} />
+        <p className="footer__logo brand-mote">
+          <img src="/brand/inovare_logo-sem-mote_fundo-escuro_transparente.svg" alt="Inovare" />
+          <span className="mote">{moteOf(c)}</span>
+        </p>
       </div>
       <p className="footer__legal wrap">{c.ui.legal}</p>
     </footer>

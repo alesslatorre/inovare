@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang, LANGS } from '../i18n'
+import A11y from './A11y'
 
 // Bandeiras simplificadas (SVG inline, sem dependências)
 const FLAGS = {
@@ -75,6 +76,7 @@ export default function Header() {
       </a>
       <div className="header__tools">
         <LangSwitch />
+        <A11y />
         <button className="header__toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? c.ui.close : c.ui.menu}
         </button>

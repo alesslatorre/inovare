@@ -1,6 +1,6 @@
 import Fox from './Fox'
 import Reveal, { Label } from './Reveal'
-import { mote } from '../data/content'
+import { moteOf } from '../data/content'
 import { useLang } from '../i18n'
 
 export function Hero() {
@@ -13,7 +13,7 @@ export function Hero() {
           <h1 className="hero__title">
             {c.ui.heroTitle}<span className="accent">.</span>
           </h1>
-          <p className="mote" lang="pt-BR">{mote}</p>
+          <p className="mote">{moteOf(c)}</p>
           <a href="#quem-somos" className="hero__scroll">{c.ui.scroll}</a>
         </div>
         <Fox tone="escura" className="hero__fox" label={c.ui.fox} />

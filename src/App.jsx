@@ -1,6 +1,4 @@
 import Header from './components/Header'
-import A11y from './components/A11y'
-import VLibras from './components/VLibras'
 import { useLang } from './i18n'
 import { Hero, About, Integration, Services, Approach, Values } from './components/Sections'
 import { Video, Footer } from './components/Media'
@@ -21,8 +19,6 @@ export default function App() {
         <Video />
       </main>
       <Footer />
-      <A11y />
-      <VLibras />
     </>
   )
 }

@@ -26,10 +26,8 @@ export default function Inova() {
     input.current?.focus()
     const esc = (e) => e.key === 'Escape' && close()
     window.addEventListener('keydown', esc)
-    document.documentElement.classList.add('inova-open') // usado para recolher o VLibras no celular
     return () => {
       window.removeEventListener('keydown', esc)
-      document.documentElement.classList.remove('inova-open')
     }
   }, [open])
 

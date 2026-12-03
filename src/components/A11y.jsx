@@ -24,15 +24,6 @@ export default function A11y() {
 
   useEffect(() => onOtherPanel('a11y', () => setOpen(false)), [])
 
-  // recolhe o botão enquanto o vídeo ocupa a faixa inferior da tela (não cobre os controles)
-  const [overVideo, setOverVideo] = useState(false)
-  useEffect(() => {
-    const v = document.querySelector('.video')
-    if (!v) return
-    const io = new IntersectionObserver(([e]) => setOverVideo(e.isIntersecting), { rootMargin: '-88% 0px 0px 0px' })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -57,9 +48,9 @@ export default function A11y() {
   const pct = `${Math.round(SCALES[s.scale] * 100)}%`
 
   return (
-    <div className={`a11y ${overVideo && !open ? 'is-tucked' : ''}`}>
+    <div className="a11y">
       <button ref={btn} className="a11y__btn" aria-expanded={open} aria-controls="a11y-panel" aria-label={t.open} title={t.open} onClick={() => (open ? close() : setOpen(true))}>
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
           <circle cx="12" cy="4" r="2" />
           <path d="M4 7.5 12 9l8-1.5.4 1.9L15 10.6V14l2 7.4-1.9.6L12.6 15h-1.2L9 22l-1.9-.6L9 14v-3.4L3.6 9.4z" />
         </svg>

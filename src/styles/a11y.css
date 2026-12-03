@@ -29,20 +29,19 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { tran
 html.a11y-motion .reveal, html.a11y-motion .fox img { opacity: 1; transform: none; }
 
 /* ========== Botão e menu ========== */
-.a11y { position: fixed; left: 1rem; bottom: 1rem; z-index: 65; transition: transform 0.4s var(--ease), opacity 0.4s var(--ease); }
-.a11y.is-tucked { transform: translateY(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }
-.a11y.is-tucked:focus-within { transform: none; opacity: 1; pointer-events: auto; }
+/* no cabeçalho, ao lado do seletor de idiomas; o painel se ancora no cabeçalho (fixo) */
+.a11y { position: relative; z-index: 2; }
 .a11y__btn {
-  width: 3.25rem; height: 3.25rem; display: grid; place-items: center;
-  background: var(--azul-escuro); color: var(--creme); border: 1px solid rgb(251 237 224 / 0.4);
-  transition: background 0.3s var(--ease);
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+  color: inherit; border: 1px solid currentColor;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
 }
-.a11y__btn:hover, .a11y__btn[aria-expanded='true'] { background: var(--azul); }
-.a11y :focus-visible { outline: 3px solid var(--azul-medio); outline-offset: 3px; }
+.a11y__btn:hover, .a11y__btn[aria-expanded='true'] { background: var(--azul); color: var(--creme); border-color: var(--azul); }
+.a11y__panel :focus-visible { outline: 3px solid var(--azul-medio); outline-offset: 3px; }
 
 .a11y__panel {
-  position: absolute; left: 0; bottom: calc(100% + 0.75rem);
-  width: min(22rem, calc(100vw - 2rem)); max-height: calc(100svh - 6rem); overflow-y: auto;
+  position: fixed; right: max(1rem, var(--gutter)); top: 4.75rem;
+  width: min(22rem, calc(100vw - 2rem)); max-height: calc(100svh - 5.75rem); overflow-y: auto;
   background: var(--creme); color: var(--azul-escuro); border: 1px solid rgb(11 42 61 / 0.3);
   font-size: 0.95rem;
 }
@@ -75,13 +74,3 @@ html.a11y-motion .reveal, html.a11y-motion .fox img { opacity: 1; transform: non
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* o botão flutuante não cobre o texto final do rodapé */
-.footer__legal { padding-bottom: 4rem; }
-
-/* ========== VLibras (widget oficial) ========== */
-html.vw-off :is(#vlibras-access-wrapper, #vlibras-app-root) { display: none !important; } /* só em PT-BR */
-@media (max-width: 860px) {
-  /* no celular, o botão lateral não cobre a Inova nem os controles do vídeo */
-  html.vw-tucked #vlibras-access-wrapper, html.inova-open #vlibras-access-wrapper { visibility: hidden !important; opacity: 0 !important; }
-}
-@media (max-width: 560px) { html.inova-open :is(#vlibras-access-wrapper, #vlibras-app-root) { display: none !important; } }
